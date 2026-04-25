@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AGIS - About Us</title>
+    <link rel="icon" href="images/icon.png" type="image/png">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .page-header {
+            padding: 150px 0 50px;
+            background: var(--gradient-light);
+            text-align: center;
+        }
+        #navbar.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: var(--shadow-sm);
+        }
+        /* Interactive Circles Styles */
+        .difference-section {
+            padding: 6rem 0;
+            background: var(--bg-main);
+        }
+        .diff-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4rem;
+            margin-top: 4rem;
+        }
+        .circles-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            flex: 1;
+            max-width: 400px;
+        }
+        .circle-btn {
+            background: var(--gradient);
+            color: #fff;
+            padding: 20px;
+            border-radius: 50px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: var(--shadow-md);
+            transition: all 0.4s ease;
+            position: relative;
+            transform-origin: center right;
+        }
+        html[dir="ltr"] .circle-btn {
+            transform-origin: center left;
+        }
+        .circle-btn:hover {
+            transform: scale(1.05);
+            box-shadow: var(--shadow-lg);
+        }
+        .circle-btn.active {
+            background: var(--primary);
+            transform: scale(1.1);
+            border: 3px solid var(--accent);
+            z-index: 2;
+        }
+        
+        .content-display-area {
+            flex: 1;
+            position: relative;
+            min-height: 300px;
+            background: var(--bg-white);
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            border-right: 5px solid var(--accent);
+            padding: 3rem;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+        html[dir="ltr"] .content-display-area {
+            border-right: none;
+            border-left: 5px solid var(--accent);
+        }
+        
+        .diff-content-box {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            left: 3rem;
+            right: 3rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.5s ease;
+        }
+        .diff-content-box.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .diff-content-box h4 {
+            color: var(--secondary);
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+        .diff-content-box p {
+            color: var(--text-muted);
+            font-size: 1.15rem;
+            line-height: 1.8;
+            font-weight: 600;
+        }
+
+        @media (max-width: 900px) {
+            .diff-container {
+                flex-direction: column;
+            }
+            .content-display-area {
+                width: 100%;
+                box-sizing: border-box;
+            }
+            .circle-btn {
+                transform-origin: center;
+            }
+            html[dir="ltr"] .circle-btn {
+                transform-origin: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="scrolled">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="images/logo-removebg-preview.png" alt="AGIS Logo">
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html" data-i18n="home">الرئيسية</a></li>
+                <li><a href="about.html" class="active-link" data-i18n="about">عن الشركة</a></li>
+                <li><a href="services.html" data-i18n="services">خدماتنا</a></li>
+                <li><a href="contact.html" data-i18n="contact">تواصل معنا</a></li>
+            </ul>
+            <div class="nav-controls">
+                <button id="themeToggle" class="theme-btn" aria-label="Toggle Theme"><i class="fas fa-moon"></i></button>
+                <button id="langToggle" class="lang-btn">EN</button>
+            </div>
+            <div class="mobile-menu-btn"><i class="fas fa-bars"></i></div>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <h1 data-i18n="about_title">عن أسيند جلوبال (AGIS)</h1>
+        <div class="underline"></div>
+    </div>
+
+    <section class="about-section hidden-section">
+        <div class="container">
+            <div class="about-content">
+                <div class="text-content">
+                    <h3 data-i18n="about_heading">الملكية الفكرية للتنفيذ</h3>
+                    <p data-i18n="about_text1">تُعد شركة «أسيند جلوبال للحلول المبتكرة» (AGIS) جيلاً جديداً من شركات التكامل التقني، صُممت خصيصاً لتواكب مستقبل المملكة العربية السعودية.</p>
+                    <p data-i18n="about_text2">في عصرٍ يُعرّفه التحول الرقمي المتسارع، تتجاوز مفهوم العمالة التقليدية؛ نحن نقدم «الملكية الفكرية للتنفيذ» – مزيجٌ بين الهندسة رفيعة المستوى والتنفيذ بدقة جراحية.</p>
+                    
+                    <div class="stats-container">
+                        <div class="stat-box">
+                            <i class="fas fa-layer-group stat-icon"></i>
+                            <h4 data-val="21">21</h4>
+                            <span data-i18n="experience">سنوات من القيادة</span>
+                        </div>
+                        <div class="stat-box">
+                            <i class="fas fa-cogs stat-icon"></i>
+                            <h4 data-val="100">15</h4>
+                            <span data-i18n="clients">المرونة الهندسية</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="image-content">
+                    <div class="img-wrapper">
+                        <img src="images/AGIS- Photos-2/Gemini_Generated_Image_a5suxva5suxva5su.png" alt="Company Growth" style="width:100%; height:100%; object-fit: cover; border-radius: 20px;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Values Section -->
+    <section style="padding: 5rem 0; background: var(--bg-white);">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-i18n="core_values">قيمنا الجوهرية</h2>
+                <div class="underline"></div>
+            </div>
+            <div style="display: flex; gap: 2rem; flex-wrap: wrap;">
+                <div class="value-box hidden-section" style="flex: 1; min-width: 280px; text-align: center; padding: 3rem 2rem; background: var(--bg-main); border-radius: 20px; box-shadow: var(--shadow-sm);">
+                    <i class="fas fa-lightbulb" style="font-size: 3rem; color: var(--accent); margin-bottom: 1.5rem;"></i>
+                    <h3 data-i18n="val1_title" style="color: var(--primary); font-size: 1.5rem; margin-bottom: 1rem;">الابتكار المستمر</h3>
+                    <p data-i18n="val1_text" style="color: var(--text-muted); font-weight: 600;">نسعى دائمًا لجلب أحدث الحلول والتقنيات لتطوير البنية التحتية.</p>
+                </div>
+                <div class="value-box hidden-section" style="flex: 1; min-width: 280px; text-align: center; padding: 3rem 2rem; background: var(--bg-main); border-radius: 20px; box-shadow: var(--shadow-sm); transition-delay: 0.2s;">
+                    <i class="fas fa-crosshairs" style="font-size: 3rem; color: var(--accent); margin-bottom: 1.5rem;"></i>
+                    <h3 data-i18n="val2_title" style="color: var(--primary); font-size: 1.5rem; margin-bottom: 1rem;">الدقة التامة</h3>
+                    <p data-i18n="val2_text" style="color: var(--text-muted); font-weight: 600;">التزام لا يقبل التنازلات بضمان الجودة والتنفيذ الخالي من العيوب.</p>
+                </div>
+                <div class="value-box hidden-section" style="flex: 1; min-width: 280px; text-align: center; padding: 3rem 2rem; background: var(--bg-main); border-radius: 20px; box-shadow: var(--shadow-sm); transition-delay: 0.4s;">
+                    <i class="fas fa-handshake" style="font-size: 3rem; color: var(--accent); margin-bottom: 1.5rem;"></i>
+                    <h3 data-i18n="val3_title" style="color: var(--primary); font-size: 1.5rem; margin-bottom: 1rem;">الشراكة الاستراتيجية</h3>
+                    <p data-i18n="val3_text" style="color: var(--text-muted); font-weight: 600;">نحن شركاء في النجاح ولنا التزام راسخ مع كافة عملائنا.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Circles Component -->
+    <section class="difference-section hidden-section">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-i18n="diff_main_title">ما يميزنا</h2>
+                <div class="underline"></div>
+                <p data-i18n="diff_main_subtitle" style="margin-top: 1.5rem; font-size: 1.2rem; color: var(--text-muted); font-weight: 600;">رغم كون AGIS انطلاقة قوية وديناميكية في السوق، إلا أن جوهرها يرتكز على عقود من التنفيذ المتميز. نحن نقدم:</p>
+            </div>
+            
+            <div class="diff-container">
+                <div class="circles-wrapper">
+                    <div class="circle-btn active" data-i18n="circle1_title">خبرة مستقلة وشاملة</div>
+                    <div class="circle-btn" data-i18n="circle2_title">سرعة الاستجابة والانتشار</div>
+                    <div class="circle-btn" data-i18n="circle3_title">حرفية النخبة</div>
+                    <div class="circle-btn" data-i18n="circle4_title">السلامة الاستباقية</div>
+                    <div class="circle-btn" data-i18n="circle5_title">ضمان الجودة</div>
+                </div>
+                
+                <div class="content-display-area">
+                    <div class="diff-content-box active">
+                        <h4 data-i18n="circle1_title">خبرة مستقلة وشاملة</h4>
+                        <p data-i18n="circle1_text">نحن لا نتقيد بمصنع واحد. ولاؤنا الأول لنجاح المشروع وتلبية متطلبات العميل بدقة.</p>
+                    </div>
+                    <div class="diff-content-box">
+                        <h4 data-i18n="circle2_title">سرعة الاستجابة والانتشار</h4>
+                        <p data-i18n="circle2_text">نفخر بنموذج «التنفيذ السريع»، حيث نقوم بنشر فرق متخصصة لحل أعقد تحديات التكامل التقني التي قد تعيق المقاولين التقليديين.</p>
+                    </div>
+                    <div class="diff-content-box">
+                        <h4 data-i18n="circle3_title">حرفية النخبة</h4>
+                        <p data-i18n="circle3_text">تركيزنا ينصب على الأداء العالي الذي يضمن عملية تسليم مثالية في كل مرة.</p>
+                    </div>
+                    <div class="diff-content-box">
+                        <h4 data-i18n="circle4_title">السلامة الاستباقية</h4>
+                        <p data-i18n="circle4_text">نعتمد إطار عمل «صفر تهاون»، حيث تُدار السلامة كعلم استباقي لتحديد المخاطر قبل وصولها لموقع العمل.</p>
+                    </div>
+                    <div class="diff-content-box">
+                        <h4 data-i18n="circle5_title">ضمان الجودة</h4>
+                        <p data-i18n="circle5_text">تخضع كل عملية تركيب لتدقيق داخلي صارم لضمان مطابقتها لأعلى مستويات التوقعات الهندسية والمعمارية.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-top">
+            <div class="footer-col">
+                <div class="footer-logo">
+                    <img src="images/logo-removebg-preview.png" alt="AGIS Logo">
+                </div>
+                <p data-i18n="footer_about">شركة أسيند جلوبال للحلول المبتكرة (AGIS) هي شريكك الهندسي والتقني لتسلق قمة التحول الرقمي وإدارة مشاريع البنية التحتية الذكية.</p>
+                <div class="footer-socials">
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="https://www.linkedin.com/company/ascend-global-innovative-solutions/" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-col">
+                <h4 data-i18n="quick_links">روابط سريعة</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html" data-i18n="home">الرئيسية</a></li>
+                    <li><a href="about.html" data-i18n="about">عن الشركة</a></li>
+                    <li><a href="services.html" data-i18n="services">خدماتنا</a></li>
+                    <li><a href="contact.html" data-i18n="contact">تواصل معنا</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4 data-i18n="contact_info">معلومات التواصل</h4>
+                <ul class="footer-contact">
+                    <li><i class="fas fa-map-marker-alt"></i> <span data-i18n="address">الرياض، المملكة العربية السعودية</span></li>
+                    <li><i class="fas fa-envelope"></i> <span>info@agis.com</span></li>
+                    <li><i class="fas fa-phone"></i> <span dir="ltr">+966 57 959 5262</span></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p data-i18n="footer_copy">© 2026 جميع الحقوق محفوظة - شركة أسيند جلوبال إينوفاتيف سلوشنز (AGIS)</p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Widget Container -->
+    <div class="wa-widget-container" id="waWidget">
+        <div class="wa-header">
+            <i class="fas fa-times close-wa"></i>
+            <div class="wa-avatar">
+                <img src="images/logo-removebg-preview.png" alt="AGIS">
+            </div>
+            <div class="wa-header-text">
+                <h5 data-i18n="wa_support">الدعم الفني / المبيعات</h5>
+                <p data-i18n="wa_online">متواجدون للرد على استفساراتك</p>
+            </div>
+        </div>
+        <div class="wa-body">
+            <div class="wa-message" data-i18n="wa_welcome">مرحباً! 👋<br>كيف يمكننا مساعدتك اليوم؟ فريق AGIS في خدمتك.</div>
+        </div>
+        <div class="wa-footer">
+            <input type="text" class="wa-input" id="waInput" placeholder="اكتب رسالتك هنا..." data-i18n-ph="wa_placeholder">
+            <button class="wa-send-btn" id="waSend"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <!-- Floating WhatsApp Button -->
+    <button class="whatsapp-float" aria-label="WhatsApp Chat">
+        <i class="fab fa-whatsapp"></i>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AGIS - Services</title>
+    <link rel="icon" href="images/icon.png" type="image/png">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .page-header {
+            padding: 150px 0 50px;
+            background: var(--gradient-light);
+            text-align: center;
+        }
+        #navbar.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: var(--shadow-sm);
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            padding: 4rem 0;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .service-card {
+            background: var(--bg-white);
+            border-radius: 15px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow-md);
+            transition: var(--trans-fast);
+            border-top: 5px solid var(--accent);
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        .service-card.show-section {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+            border-top-color: var(--primary);
+        }
+        .service-icon {
+            font-size: 3rem;
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+        }
+        .service-card h3 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            font-weight: 600;
+            line-height: 1.7;
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="scrolled">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="images/logo-removebg-preview.png" alt="AGIS Logo">
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html" data-i18n="home">الرئيسية</a></li>
+                <li><a href="about.html" data-i18n="about">عن الشركة</a></li>
+                <li><a href="services.html" class="active-link" data-i18n="services">خدماتنا</a></li>
+                <li><a href="contact.html" data-i18n="contact">تواصل معنا</a></li>
+            </ul>
+            <div class="nav-controls">
+                <button id="themeToggle" class="theme-btn" aria-label="Toggle Theme"><i class="fas fa-moon"></i></button>
+                <button id="langToggle" class="lang-btn">EN</button>
+            </div>
+            <div class="mobile-menu-btn"><i class="fas fa-bars"></i></div>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <h1 data-i18n="services_title">األنظمة الحيوية والتكامل الذكي</h1>
+        <div class="underline"></div>
+    </div>
+
+    <section class="services-wrapper" style="background: var(--bg-main); padding: 2rem;">
+        <div class="container">
+            <div class="services-grid">
+                <!-- Service 1 -->
+                <div class="service-card" style="transition-delay: 0.1s;">
+                    <img src="images/AGIS- Photos-2/WhatsApp Image 2026-04-05 at 10.26.15 PM.jpeg" class="service-img" alt="Vertical Mobility">
+                    <i class="fas fa-arrows-alt-v service-icon"></i>
+                    <h3 data-i18n="serv1_title">التنقل العمودي وانسيابية الحركة</h3>
+                    <p data-i18n="serv1_desc">باعتبارنا خبراء في «جوهر التنقل»، تقدم AGIS خدمات تركيب فريدة للمصاعد والسلالم المتحركة تتجاوز مجرد التجميع التقليدي بإشراف فرق نخبوية.</p>
+                </div>
+                
+                <!-- Service 2 -->
+                <div class="service-card" style="transition-delay: 0.2s;">
+                    <img src="images/AGIS- Photos-2/Gemini_Generated_Image_eapc5zeapc5zeapc.png" class="service-img" alt="Automated Logistics">
+                    <i class="fas fa-boxes service-icon"></i>
+                    <h3 data-i18n="serv2_title">الخدمات اللوجستية المؤتمتة وأنظمة BHS</h3>
+                    <p data-i18n="serv2_desc">كذراع تنفيذي متخصص لنظم مناولة الأمتعة، نمثل الحلقة الأقوى بين التصميم التقني والواقع التشغيلي لمشاريع البارزة.</p>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="service-card" style="transition-delay: 0.3s;">
+                    <img src="images/AGIS- Photos-2/tanfeez.png" class="service-img" alt="ELV Systems">
+                    <i class="fas fa-network-wired service-icon"></i>
+                    <h3 data-i18n="serv3_title">تنفيذ أنظمة الجهد المنخفض (ELV)</h3>
+                    <p data-i18n="serv3_desc">الذراع التنفيذي لسد الفجوة بين التصميم الرقمي والبنية التحتية الفعلية لأنظمة الاتصالات (ICT) والأمن (SAS) وطاقة المباني.</p>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="service-card" style="transition-delay: 0.4s;">
+                    <img src="images/AGIS- Photos-2/Gemini_Generated_Image_783t9o783t9o783t.png" class="service-img" alt="Technical Management">
+                    <i class="fas fa-project-diagram service-icon"></i>
+                    <h3 data-i18n="serv4_title">اإلدارة الفنية للمشاريع</h3>
+                    <p data-i18n="serv4_desc">تعتبر AGIS الذراع التنفيذي المتخصص لأنظمة الجهد المنخفض. نحن نركز حصرياً على التركيب عالي الدقة والإدارة الفنية للمشاريع، لسد الفجوة بين التصميم الرقمي والبنية التحتية الفعلية للأنظمة.</p>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="service-card" style="transition-delay: 0.5s;">
+                    <img src="images/AGIS- Photos-2/formation.png" class="service-img" alt="Landscape Excellence">
+                    <i class="fas fa-leaf service-icon"></i>
+                    <h3 data-i18n="serv5_title">التميز في تنسيق المواقع</h3>
+                    <p data-i18n="serv5_desc">الذراع التنفيذي المتخصص لمشاريع تنسيق المواقع (Landscape) والمساحات العامة. نحن نركز حصرياً على التركيب عالي الدقة والإدارة الفنية للمشاريع.</p>
+                </div>
+
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Methodology -->
+    <section style="padding: 6rem 0; background: var(--bg-white);">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-i18n="process_title">منهجية العمل الذكية</h2>
+                <div class="underline"></div>
+            </div>
+            
+            <div style="display: flex; gap: 2rem; position: relative; flex-wrap: wrap; justify-content: center;">
+                <div class="step-box hidden-section" style="flex: 1; min-width: 220px; text-align: center; padding: 2rem;">
+                    <div style="width: 80px; height: 80px; background: var(--gradient); color: white; line-height: 80px; font-size: 2rem; border-radius: 50%; margin: 0 auto 1.5rem; font-weight: 800;">1</div>
+                    <h3 data-i18n="proc1_title" style="color: var(--primary); font-size: 1.3rem; margin-bottom: 1rem;">التخطيط المتكامل</h3>
+                    <p data-i18n="proc1_text" style="color: var(--text-muted); font-weight: 600;">دراسة شاملة للبنية التحتية وتحليل المخاطر.</p>
+                </div>
+                <div class="step-box hidden-section" style="flex: 1; min-width: 220px; text-align: center; padding: 2rem; transition-delay: 0.2s;">
+                    <div style="width: 80px; height: 80px; background: var(--gradient); color: white; line-height: 80px; font-size: 2rem; border-radius: 50%; margin: 0 auto 1.5rem; font-weight: 800;">2</div>
+                    <h3 data-i18n="proc2_title" style="color: var(--primary); font-size: 1.3rem; margin-bottom: 1rem;">الهندسة والمحاكاة</h3>
+                    <p data-i18n="proc2_text" style="color: var(--text-muted); font-weight: 600;">تصميم الحلول والتكامل البيئي الدقيق.</p>
+                </div>
+                <div class="step-box hidden-section" style="flex: 1; min-width: 220px; text-align: center; padding: 2rem; transition-delay: 0.4s;">
+                    <div style="width: 80px; height: 80px; background: var(--gradient); color: white; line-height: 80px; font-size: 2rem; border-radius: 50%; margin: 0 auto 1.5rem; font-weight: 800;">3</div>
+                    <h3 data-i18n="proc3_title" style="color: var(--primary); font-size: 1.3rem; margin-bottom: 1rem;">التنفيذ الجراحي</h3>
+                    <p data-i18n="proc3_text" style="color: var(--text-muted); font-weight: 600;">إطلاق الفرق المتخصصة وعمليات التركيب.</p>
+                </div>
+                <div class="step-box hidden-section" style="flex: 1; min-width: 220px; text-align: center; padding: 2rem; transition-delay: 0.6s;">
+                    <div style="width: 80px; height: 80px; background: var(--gradient); color: white; line-height: 80px; font-size: 2rem; border-radius: 50%; margin: 0 auto 1.5rem; font-weight: 800;">4</div>
+                    <h3 data-i18n="proc4_title" style="color: var(--primary); font-size: 1.3rem; margin-bottom: 1rem;">التسليم والموثوقية</h3>
+                    <p data-i18n="proc4_text" style="color: var(--text-muted); font-weight: 600;">اختبار الأنظمة، التدقيق، والتسليم الناجح.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-top">
+            <div class="footer-col">
+                <div class="footer-logo">
+                    <img src="images/logo-removebg-preview.png" alt="AGIS Logo">
+                </div>
+                <p data-i18n="footer_about">شركة أسيند جلوبال للحلول المبتكرة (AGIS) هي شريكك الهندسي والتقني لتسلق قمة التحول الرقمي وإدارة مشاريع البنية التحتية الذكية.</p>
+                <div class="footer-socials">
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="https://www.linkedin.com/company/ascend-global-innovative-solutions/" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-col">
+                <h4 data-i18n="quick_links">روابط سريعة</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html" data-i18n="home">الرئيسية</a></li>
+                    <li><a href="about.html" data-i18n="about">عن الشركة</a></li>
+                    <li><a href="services.html" data-i18n="services">خدماتنا</a></li>
+                    <li><a href="contact.html" data-i18n="contact">تواصل معنا</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4 data-i18n="contact_info">معلومات التواصل</h4>
+                <ul class="footer-contact">
+                    <li><i class="fas fa-map-marker-alt"></i> <span data-i18n="address">الرياض، المملكة العربية السعودية</span></li>
+                    <li><i class="fas fa-envelope"></i> <span>info@agis.com.sa</span></li>
+                    <li><i class="fas fa-headset"></i> <span>support@agis-ksa.com</span></li>
+                    <li><i class="fas fa-phone"></i> <span dir="ltr">+966 57 959 5262</span></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p data-i18n="footer_copy">© 2026 جميع الحقوق محفوظة - شركة أسيند جلوبال إينوفاتيف سلوشنز (AGIS)</p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Widget Container -->
+    <div class="wa-widget-container" id="waWidget">
+        <div class="wa-header">
+            <i class="fas fa-times close-wa"></i>
+            <div class="wa-avatar">
+                <img src="images/logo-removebg-preview.png" alt="AGIS">
+            </div>
+            <div class="wa-header-text">
+                <h5 data-i18n="wa_support">الدعم الفني / المبيعات</h5>
+                <p data-i18n="wa_online">متواجدون للرد على استفساراتك</p>
+            </div>
+        </div>
+        <div class="wa-body">
+            <div class="wa-message" data-i18n="wa_welcome">مرحباً! 👋<br>كيف يمكننا مساعدتك اليوم؟ فريق AGIS في خدمتك.</div>
+        </div>
+        <div class="wa-footer">
+            <input type="text" class="wa-input" id="waInput" placeholder="اكتب رسالتك هنا..." data-i18n-ph="wa_placeholder">
+            <button class="wa-send-btn" id="waSend"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <!-- Floating WhatsApp Button -->
+    <button class="whatsapp-float" aria-label="WhatsApp Chat">
+        <i class="fab fa-whatsapp"></i>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>

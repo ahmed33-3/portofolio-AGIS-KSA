@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AGIS - Contact Us</title>
+    <link rel="icon" href="images/icon.png" type="image/png">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .active-link { color: var(--primary) !important; }
+        .active-link::after { width: 100% !important; }
+        .page-header {
+            padding: 150px 0 50px;
+            background: var(--gradient-light);
+            text-align: center;
+        }
+        .page-header h1 {
+            font-size: 3rem;
+            color: var(--primary);
+        }
+        #navbar {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: var(--shadow-sm);
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="scrolled">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="images/logo-removebg-preview.png" alt="AGIS Logo">
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html" data-i18n="home">الرئيسية</a></li>
+                <li><a href="about.html" data-i18n="about">عن الشركة</a></li>
+                <li><a href="services.html" data-i18n="services">خدماتنا</a></li>
+                <li><a href="contact.html" class="active-link" data-i18n="contact">تواصل معنا</a></li>
+            </ul>
+            <div class="nav-controls">
+                <button id="themeToggle" class="theme-btn" aria-label="Toggle Theme"><i class="fas fa-moon"></i></button>
+                <button id="langToggle" class="lang-btn">EN</button>
+            </div>
+            <div class="mobile-menu-btn"><i class="fas fa-bars"></i></div>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <h1 data-i18n="contact_title">تواصل معنا</h1>
+        <div class="underline"></div>
+    </div>
+
+    <section class="contact-section hidden-section" style="min-height: 500px;">
+        <div class="container">
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <h3 data-i18n="get_in_touch">لنبقَ على تواصل</h3>
+                    <p data-i18n="contact_desc">نحن هنا للإجابة على استفساراتكم ومساعدتكم في الوصول إلى أهدافكم بأفضل الحلول التقنية.</p>
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span data-i18n="address">الرياض، المملكة العربية السعودية</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>info@agis.com</span>
+                    </div>
+                    
+                    <div class="info-item">
+                        <i class="fas fa-phone"></i>
+                        <span dir="ltr">+966 57 959 5262</span>
+                    </div>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.linkedin.com/company/ascend-global-innovative-solutions/" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="input-group">
+                            <input type="text" id="name" name="الاسم" required placeholder=" ">
+                            <label for="name" data-i18n="form_name">الاسم الكامل</label>
+                        </div>
+                        <div class="input-group">
+                            <input type="email" id="email" name="البريد_الإلكتروني" required placeholder=" ">
+                            <label for="email" data-i18n="form_email">البريد الإلكتروني</label>
+                        </div>
+                        <div class="input-group">
+                            <textarea id="message" name="الرسالة" required placeholder=" " rows="4"></textarea>
+                            <label for="message" data-i18n="form_msg">رسالتك</label>
+                        </div>
+                        <input type="hidden" name="_subject" value="رسالة جديدة من موقع AGIS!">
+                        <input type="hidden" name="_template" value="table">
+                        <input type="hidden" name="_captcha" value="false">
+                        <button type="submit" id="submitBtn" class="submit-btn" data-i18n="form_submit">إرسال الرسالة</button>
+                        <div id="formStatus" style="display: none; margin-top: 1.5rem; text-align: center; font-weight: 700; color: var(--primary); padding: 10px; border-radius: 8px; background: var(--bg-main);"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section style="padding: 5rem 0; background: var(--bg-white);">
+        <div class="container" style="max-width: 800px;">
+            <div class="section-title">
+                <h2 data-i18n="faq_title">الأسئلة الشائعة</h2>
+                <div class="underline"></div>
+            </div>
+            
+            <div class="faq-container">
+                <div class="faq-item" style="margin-bottom: 1rem; border: 1px solid #eee; border-radius: 8px; overflow: hidden;">
+                    <h4 style="padding: 1.5rem; background: var(--bg-main); color: var(--primary); cursor: pointer; display: flex; justify-content: space-between; align-items: center; margin: 0; font-size: 1.2rem;">
+                        <span data-i18n="q1">ما هي القطاعات الرئيسية التي تخدمها AGIS؟</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </h4>
+                    <div style="padding: 1.5rem; background: #fff; display: none;">
+                        <p data-i18n="a1" style="color: var(--text-muted); margin: 0;">نخدم القطاعات الحيوية التي تشمل البنية التحتية الذكية، المطارات والمراكز اللوجستية، والمجمعات الحضرية المستدامة بهدف تحقيق رؤية المملكة 2030.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item" style="margin-bottom: 1rem; border: 1px solid #eee; border-radius: 8px; overflow: hidden;">
+                    <h4 style="padding: 1.5rem; background: var(--bg-main); color: var(--primary); cursor: pointer; display: flex; justify-content: space-between; align-items: center; margin: 0; font-size: 1.2rem;">
+                        <span data-i18n="q2">كيف تضمنون الجودة في مشاريع النطاق الضخم؟</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </h4>
+                    <div style="padding: 1.5rem; background: #fff; display: none;">
+                        <p data-i18n="a2" style="color: var(--text-muted); margin: 0;">نعتمد نظام جودة صارم يعتمد على التدقيق الداخلي وإطار 'صفر تهاون' لضمان أعلى التصنيفات الهندسية في كل خطوة.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <style>
+                .faq-item.active h4 i { transform: rotate(180deg); }
+                .faq-item.active div { display: block !important; }
+                .faq-item h4 i { transition: transform 0.3s ease; }
+            </style>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-top">
+            <div class="footer-col">
+                <div class="footer-logo">
+                    <img src="images/logo-removebg-preview.png" alt="AGIS Logo">
+                </div>
+                <p data-i18n="footer_about">شركة أسيند جلوبال للحلول المبتكرة (AGIS) هي شريكك الهندسي والتقني لتسلق قمة التحول الرقمي وإدارة مشاريع البنية التحتية الذكية.</p>
+                <div class="footer-socials">
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="https://www.linkedin.com/company/ascend-global-innovative-solutions/" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-col">
+                <h4 data-i18n="quick_links">روابط سريعة</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html" data-i18n="home">الرئيسية</a></li>
+                    <li><a href="about.html" data-i18n="about">عن الشركة</a></li>
+                    <li><a href="services.html" data-i18n="services">خدماتنا</a></li>
+                    <li><a href="contact.html" data-i18n="contact">تواصل معنا</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4 data-i18n="contact_info">معلومات التواصل</h4>
+                <ul class="footer-contact">
+                    <li><i class="fas fa-map-marker-alt"></i> <span data-i18n="address">الرياض، المملكة العربية السعودية</span></li>
+                    <li><i class="fas fa-envelope"></i> <span>info@agis.com.sa</span></li>
+                    <li><i class="fas fa-phone"></i> <span dir="ltr">+966 57 959 5262</span></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p data-i18n="footer_copy">© 2026 جميع الحقوق محفوظة - شركة أسيند جلوبال إينوفاتيف سلوشنز (AGIS)</p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Widget Container -->
+    <div class="wa-widget-container" id="waWidget">
+        <div class="wa-header">
+            <i class="fas fa-times close-wa"></i>
+            <div class="wa-avatar">
+                <img src="images/logo-removebg-preview.png" alt="AGIS">
+            </div>
+            <div class="wa-header-text">
+                <h5 data-i18n="wa_support">الدعم الفني / المبيعات</h5>
+                <p data-i18n="wa_online">متواجدون للرد على استفساراتك</p>
+            </div>
+        </div>
+        <div class="wa-body">
+            <div class="wa-message" data-i18n="wa_welcome">مرحباً! 👋<br>كيف يمكننا مساعدتك اليوم؟ فريق AGIS في خدمتك.</div>
+        </div>
+        <div class="wa-footer">
+            <input type="text" class="wa-input" id="waInput" placeholder="اكتب رسالتك هنا..." data-i18n-ph="wa_placeholder">
+            <button class="wa-send-btn" id="waSend"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <!-- Floating WhatsApp Button -->
+    <button class="whatsapp-float" aria-label="WhatsApp Chat">
+        <i class="fab fa-whatsapp"></i>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
